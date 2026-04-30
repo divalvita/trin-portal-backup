@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trin Portal - Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5282;
+            --bg-color: #cbd5e0;
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --text-main: #2d3748;
+            --text-muted: #4a5568;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .monitor { background-color: #ebf4ff; color: #3182ce; }
+        .panel { background-color: #faf5ff; color: #805ad5; }
+        .files { background-color: #fffaf0; color: #dd6b20; }
+        .info { background-color: #e6fffa; color: #319795; }
+        .static { background-color: #f0fff4; color: #38a169; }
+        .hello { background-color: #fff5f5; color: #e53e3e; }
+
+        .card h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.6rem;
+            color: #1a202c;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card { animation: fadeIn 0.5s ease backwards; }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Trin Portal</h1>
+        <p>Your one-stop dashboard for student services and technology tools.</p>
+    </header>
+
+    <div class="container">
+        <!-- 1. Trin Monitor (Port 3001) -->
+        <a href="http://192.168.0.113:3001" class="card" target="_blank">
+            <div class="icon-box monitor"><i class="fas fa-chart-line"></i></div>
+            <h3>Trin Monitor</h3>
+            <p>Monitor status uptime layanan secara real-time.</p>
+        </a>
+
+        <!-- 2. Trin Panel (WordPress di Port 8082) -->
+        <a href="http://192.168.0.113:8082" class="card" target="_blank">
+            <div class="icon-box panel"><i class="fas fa-sliders-h"></i></div>
+            <h3>Trin Panel</h3>
+            <p>Panel utama untuk mengatur layanan web dan domain.</p>
+        </a>
+
+        <!-- 3. Trin Files (FileBrowser di Port 8080) -->
+        <a href="http://192.168.0.113:8080" class="card" target="_blank">
+            <div class="icon-box files"><i class="fas fa-folder-open"></i></div>
+            <h3>Trin Files</h3>
+            <p>Akses penyimpanan file digital dengan aman.</p>
+        </a>
+
+        <!-- 4. Trin Info (Port 8081) -->
+        <a href="http://192.168.0.113:8081" class="card" target="_blank">
+            <div class="icon-box info"><i class="fas fa-info-circle"></i></div>
+            <h3>Trin Info</h3>
+            <p>Informasi detail mengenai network dan kontainer.</p>
+        </a>
+
+        <!-- 5. Trin Static (Port 8083) -->
+        <a href="http://192.168.0.113:8083" class="card" target="_blank">
+            <div class="icon-box static"><i class="fas fa-network-wired"></i></div>
+            <h3>Trin Static</h3>
+            <p>Layanan web server statis Nginx performa tinggi.</p>
+        </a>
+
+        <!-- 6. Trin Hello (Port 8084) -->
+        <a href="http://192.168.0.113:8084" class="card" target="_blank">
+            <div class="icon-box hello"><i class="fas fa-wave-square"></i></div>
+            <h3>Trin Hello</h3>
+            <p>Aplikasi demo interaktif pengujian layanan web.</p>
+        </a>
+    </div>
+
+    <footer>
+        &copy; 2026 Trin Portal - Politeknik Manufaktur
+    </footer>
+
+</body>
+</html>
